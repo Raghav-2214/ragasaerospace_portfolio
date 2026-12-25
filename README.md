@@ -1,58 +1,32 @@
-# RAGAS Aerospace — Decisions in the Sky
+# RAIC and TARA
 
-Pioneering autonomous aerial intelligence with indigenous deep-tech solutions. RAGAS Aerospace builds state-of-the-art intelligent systems for defense, security, industrial monitoring, and precision agriculture.
+The website uses the uploaded `index.html` as its single page. The accompanying files are in `public/`, which Vite copies into the production build. The contact form sends inquiries through the serverless endpoint in `api/contact.js`.
 
-This repository houses the source code for the **RAGAS Aerospace Interactive Portfolio & Commercial Investor Dashboard**, deployed at [raic.ragasgroups.com](https://raic.ragasgroups.com/).
+## Run locally
 
----
+```sh
+npm ci
+npm run dev
+```
 
-## 🚀 Key Features
+Copy `.env.example` to `.env.local` and set the following values to enable email delivery locally.
 
-* **Real-Time Adaptive Intelligence Core (RAIC)**: Interactive technology insights demonstrating decentralized autonomous decision-making and edge computing.
-* **Advanced Swarm Architecture**: Real-time visualization of swarming protocols, obstacle avoidance, and dynamic routing topologies.
-* **Tactical Hardware Integrations**: Technical specifications highlighting edge processing units like **NVIDIA Jetson** and **Crossflight V1.1** avionics.
-* **Commercial Viability Dashboard**: Custom, responsive SVG analytical charts (Pie, Doughnut, Column, and Area charts) illustrating market segments, projected revenue streams, employment growth trendlines, and conventional efficiency gains.
-* **Interactive Pitch Report**: Organized categorization of industry-focused problem statements, regional strategic alignments (Make in India, Atmanirbhar Bharat), and long-term research roadmap.
-* **Cinematic Experience**: Hands-free intro animation revealing the brand wings logo with ease-in/out scale and breathing ambient glows, fully responsive and optimized for mobile/desktop.
+| Variable | Value |
+| --- | --- |
+| `RESEND_API_KEY` | Your Resend API key |
+| `CONTACT_TO_EMAIL` | Recipient address, such as `ceo@ragasgroups.com` |
+| `CONTACT_FROM_EMAIL` | Sender address on a domain verified in Resend |
 
----
+The sender must be accepted by your Resend account. Keep credentials in environment variables and out of Git.
 
-## 🛠️ Technology Stack
+## Build and deploy
 
-* **Core Framework**: React 18 & Vite
-* **Design & Styling**: Tailwind CSS, CSS Custom Keyframes & Variables
-* **Animation Libraries**: Framer Motion & GSAP (GreenSock Animation Platform)
-* **3D Visualizations & Assets**: Three.js, React Three Fiber (R3F), and `@react-three/drei`
-* **Icons & UI components**: Lucide React & Swiper
-* **Browser Compatibility**: Polyfilled for older desktop/browser agents (`es2015` compilation target) with Safari-safe pure CSS SVG transition implementations.
+```sh
+npm run build
+npm run preview
+npm test
+```
 
+For Vercel, deploy the repository with the Vite preset and set the three environment variables in the project settings for the intended deployment environment. The `api/contact.js` function handles `POST /api/contact`. A static-only host also needs a serverless or server backend for this endpoint. The email link on the page remains available if form delivery fails.
 
----
-
-## 🚀 Deployment & Infrastructure
-
-The platform is deployed using modern cloud hosting infrastructure configured for automatic delivery and domain resolution:
-
-* **CI/CD Deployment Pipeline**: The project utilizes a GitHub-integrated CI/CD workflow. Any code updates or feature enhancements pushed to the `main` branch trigger an automated build and deployment process, ensuring the live application is continuously up to date without manual intervention.
-* **Domain Management**: Domain routing is configured for the **[raic.ragasgroups.com](https://raic.ragasgroups.com/)** subdomain. It links directly to the deployed instance with secure SSL/TLS termination automatically handled and renewed at the edge.
-
----
-
-## 🌐 Custom Subdomains & Ecosystem
-
-* **Official Website**: [aerospace.ragasgroups.com](https://aerospace.ragasgroups.com/)
-* **Platform Application**: [raic.ragasgroups.com](https://raic.ragasgroups.com/)
-* **Founder's Portfolio**: [founder.ragasgroups.com](https://founder.ragasgroups.com/)
-
----
-
-## ✉️ Contact & Communications
-
-For strategic alignment, investor relations, or product inquiries:
-* **Email**: [ceo@ragasgroups.com](mailto:ceo@ragasgroups.com)
-* **LinkedIn**: [/company/ragas-aerospace](https://www.linkedin.com/company/ragas-aerospace/?viewAsMember=true)
-* **Instagram**: [@ragas_aerospace](https://www.instagram.com/ragas_aerospace?igsh=ZWZna2FhYWc1c3Y=)
-* **X**: [@RagasAerospace](https://x.com/RagasAerospace)
-
----
-© 2026 RAGAS AEROSPACE. All rights reserved.
+Tests use a simulated Resend response and do not send email. Verify real delivery after configuring the deployed environment.

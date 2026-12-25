@@ -1,33 +1,161 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="RAGAS AEROSPACE — Pioneering AI-powered autonomous drone technology with RAIC™ systems for defence, agriculture, surveillance, and disaster response. Decisions in the Sky." />
-    <meta name="keywords" content="RAGAS Aerospace, autonomous drones, RAIC technology, swarm drones, AI UAV, defence drones, precision agriculture, drone surveillance" />
-    <meta name="author" content="RAGAS AEROSPACE" />
-    <meta name="theme-color" content="#020617" />
+<head>
+<meta charset="utf-8">
+<title>RAIC and TARA</title>
+<meta name="claude:search" content="Website for RAIC, an onboard brain for drones, and its voice TARA. A realistic flight simulator you command in English, Tamil, Hindi, Japanese, Russian, Spanish or Portuguese, then a map where one order is heard, planned, checked by 14 safety rules, approved and flown. Also a 3D look inside the box, real bench photos, a rescue swarm you can break, and thirty fault flights to run yourself.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Give a drone an order in seven languages, from Tamil to Japanese. Fourteen fixed rules check it, you approve it, and it flies. Try it in a realistic simulator.">
+<meta name="theme-color" content="#0a0b16">
+<meta property="og:title" content="RAIC: say the mission, it flies it safely">
+<meta property="og:description" content="An onboard brain for drones, built by Ragas Aerospace in Chennai.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://raic.ragasgroups.com/media/og.jpg">
+<link rel="canonical" href="https://raic.ragasgroups.com/">
+<link rel="icon" href="media/icon.png"><link rel="apple-touch-icon" href="media/icon.png">
+<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/contact.css">
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<a class="skip" href="#how">Skip the simulator</a>
+<header id="bar">
+  <a class="brand" href="#fly" aria-label="RAIC, back to the top"><b>RAIC</b><span>by Ragas Aerospace</span></a>
+  <nav id="nav" aria-label="Main"><a href="#fly">Fly it</a><a href="#how">How it decides</a><a href="#box">Inside the box</a><a href="#bench">On the bench</a><a href="#swarm">Swarm</a><a href="#proof">Test it</a><a href="#next">What is next</a><a class="cta" href="#contact">Talk to us</a></nav>
+  <button id="burger" class="ic" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><i></i><i></i></button>
+</header>
 
-    <!-- Open Graph -->
-    <meta property="og:title" content="RAGAS AEROSPACE — Decisions in the Sky" />
-    <meta property="og:description" content="AI-powered autonomous drone technology with RAIC™ real-time adaptive intelligent core." />
-    <meta property="og:type" content="website" />
+<main>
+<!-- ================= the simulator ================= -->
+<section class="fly" id="fly" aria-label="Flight simulator">
+  <canvas id="sim" tabindex="0" aria-label="Live view of the drone. Drag to look around."></canvas>
+  <img class="poster" id="poster" src="media/poster.webp" alt="RT-10 hovering over a river valley at sunset" width="1920" height="1080">
+  <div class="shade" aria-hidden="true"></div>
 
-    <!-- Fonts: Orbitron (headings), Inter (body), JetBrains Mono (code) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Orbitron:wght@400;500;600;700;800;900&display=swap"
-      rel="stylesheet"
-    />
+  <div class="hero" id="hero">
+    <h1 class="two"><b>Say it.</b><span>RAIC flies it safely</span></h1>
+    <ul class="row3"><li data-i3="mic">Seven languages</li><li data-i3="shield">14 fixed rules</li><li data-i3="thumb">Your yes</li></ul>
+    <div class="go"><button class="btn" id="enter" type="button" disabled><span id="entert">Loading the valley</span></button><a class="btn line" href="#box">See inside the box</a></div>
+  </div>
+  <div class="bar" id="prog" aria-hidden="true"><b></b></div>
 
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" href="/favicon.png" />
+  <div class="cock" id="cock" hidden>
+    <div class="marks" id="marks" aria-hidden="true"></div>
+    <div class="reticle" id="ret" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
+    <div class="tag" id="tag" role="status"><b id="mode">On the pad</b><span id="rate"></span></div>
 
-    <title>RAGAS AEROSPACE — Decisions in the Sky</title>
-  </head>
-  <body class="bg-navy-950 text-white antialiased">
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+    <div class="tabs" id="tabs" role="tablist" aria-label="Cockpit"><button type="button" role="tab" data-t="say" aria-selected="true">Order</button><button type="button" role="tab" data-t="plan" aria-selected="false">Plan</button><button type="button" role="tab" data-t="bad" aria-selected="false">Trouble</button><button type="button" role="tab" data-t="data" aria-selected="false">Data</button></div>
+
+    <section class="pn say on" id="p-say" data-p="say" aria-label="Give an order">
+      <div class="lang" id="lang" role="group" aria-label="Language"></div>
+      <div class="talk" id="talk" aria-live="polite"></div>
+      <form id="ask" autocomplete="off"><label class="vh" for="q">Your order</label><input id="q" name="q" enterkeyhint="send" autocapitalize="sentences"><button type="button" class="ic" id="mic" aria-label="Speak your order" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button><button type="submit" class="ic snd" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></form>
+      <div class="chips" id="chips"></div>
+    </section>
+
+    <section class="pn plan" id="p-plan" data-p="plan" aria-label="Plan and rules">
+      <p class="empty" id="noplan">Give an order. The plan appears here before anything moves.</p>
+      <div id="planbox" hidden><h2 id="ptitle"></h2><p id="pfacts"></p><div class="acts" id="pacts"></div><ol id="rules"></ol><details><summary>The plan TARA wrote</summary><pre id="json"></pre></details></div>
+    </section>
+
+    <section class="pn bad" id="p-bad" data-p="bad" aria-label="Make trouble">
+      <h2>Break something</h2>
+      <label class="sl" for="wind"><span>Wind</span><output id="windo">3 m/s</output><input id="wind" type="range" min="0" max="15" step="0.5" value="3"></label>
+      <div class="faults" id="faults"></div>
+    </section>
+
+    <section class="pn data" id="p-data" data-p="data" aria-label="Flight data">
+      <dl id="nums"></dl><canvas id="trace" width="640" height="250" aria-label="Height, speed and battery over the last two minutes"></canvas>
+      <div class="att"><canvas id="hor" width="240" height="240" aria-label="Lean of the aircraft"></canvas><div class="mot" id="mot" aria-label="Push from each motor"></div></div>
+    </section>
+
+    <div class="views" id="views" role="group" aria-label="Camera"></div>
+    <div class="tools"><button type="button" class="ic" id="zin" aria-label="Closer">+</button><button type="button" class="ic" id="zout" aria-label="Further">&minus;</button><button type="button" class="tx" id="speed">Auto speed</button><button type="button" class="tx" id="man">Take the sticks</button><button type="button" class="tx" id="voice" aria-pressed="true">Sound on</button><button type="button" class="tx" id="leave">Leave</button></div>
+    <button class="pip" id="pip" type="button"><span id="pipt">Nose camera</span></button>
+    <div class="stick l" id="sl" aria-hidden="true"><i></i></div><div class="stick r" id="sr" aria-hidden="true"><i></i></div>
+    <p class="keys" id="keys" hidden>W A S D to move, arrow keys to climb and turn</p>
+  </div>
+</section>
+
+<!-- ================= one order, five steps ================= -->
+<section class="how" id="how">
+  <div class="howpin">
+    <h2 class="vh">How RAIC decides</h2>
+    <div class="words" id="words" aria-hidden="true"></div>
+    <div class="onmap"><canvas id="om" aria-hidden="true"></canvas></div>
+    <div class="cards" id="cards"></div>
+    <div class="track" id="hdots" role="group" aria-label="Steps"></div>
+  </div>
+</section>
+
+<!-- ================= the box ================= -->
+<section class="box" id="box">
+  <div class="boxpin" id="boxpin">
+    <canvas id="bx" aria-hidden="true"></canvas>
+    <img class="bxf" src="media/still_raic.webp" alt="The RAIC box on its power pack" width="1000" height="1070" loading="lazy">
+    <div class="bt a" data-a="-1" data-b=".55"><h2 class="two"><b>One box</b><span>thinks on board</span></h2></div>
+    <div class="labels" id="bl"><svg aria-hidden="true"></svg></div>
+    <p class="bt z" data-a="2.55" data-b="9"><i class="lp l0"></i>This is the design. What already flies is next.</p>
+  </div>
+</section>
+
+<!-- ================= real hardware ================= -->
+<section class="bench" id="bench">
+  <div class="wrap bg">
+    <div class="btx"><h2 class="two"><b>Real</b><span>hardware</span></h2>
+      <ul class="facts"><li data-i3="chip"><b>Brahma F4</b><span>autopilot, made in India</span></li><li data-i3="brain"><b>Raspberry Pi 4</b><span>reads it live</span></li><li data-i3="sat"><b>7 satellites</b><span>position held</span></li><li data-i3="clock"><b>13 min</b><span>on one battery</span></li><li data-i3="weight"><b>1.5 kg</b><span>ready to fly</span></li></ul></div>
+    <figure class="hv"><video id="hover" muted loop playsinline preload="none" poster="media/hover.webp" src="media/hover.mp4" width="800" height="590" aria-label="The RX 700 lifting off the floor and hovering indoors"></video><figcaption>RX 700, lifting off indoors</figcaption></figure>
+    <figure class="p1"><img loading="lazy" src="media/b_link.webp" alt="Brahma F4 autopilot wired to a Raspberry Pi 4 on the RX 700" width="1125" height="1500"><figcaption>The autopilot and the onboard computer</figcaption></figure>
+    <figure class="p2"><img loading="lazy" src="media/b_pi.webp" alt="Raspberry Pi 4 beside the RX 700 battery terminal" width="1125" height="1500"><figcaption>Raspberry Pi 4</figcaption></figure>
+    <figure class="p3"><img loading="lazy" src="media/b_bench.webp" alt="Raghav working on the RX 700 at the bench" width="1000" height="1514"><figcaption>Raghav, wiring the RX 700</figcaption></figure>
+  </div>
+</section>
+
+<!-- ================= swarm ================= -->
+<section class="swarm" id="swarm">
+  <div class="wrap sg">
+    <div><h2 class="two"><b>Tap one</b><span>the others cover for it</span></h2><p class="fine"><i class="lp l2"></i>Two built, the third being completed for NIDAR. Shown in simulation.</p><div class="sws"><button class="btn line" id="swr" type="button">Bring them all back</button><p id="sws" role="status"></p></div></div>
+    <canvas id="sw" width="960" height="720" tabindex="0" aria-label="Three drones searching the valley from above. Tap one to knock it out."></canvas>
+  </div>
+</section>
+
+<!-- ================= proof, run live ================= -->
+<section class="proof" id="proof">
+  <div class="wrap">
+    <h2 class="two"><b>Thirty faults</b><span>watch where they land</span></h2>
+    <div class="pg">
+      <div class="land"><canvas id="lnd" width="900" height="900" aria-label="Where each test flight landed on the pad"></canvas></div>
+      <div class="res"><button class="btn" id="mc" type="button">Fly thirty faults</button><p id="mcs" role="status">Nothing flown yet on this device.</p><ul id="mcl"></ul>
+        <div class="big"><p data-i3="shield"><b>0 of 21,920</b><span>unsafe plans got through</span></p><p data-i3="home"><b>500 of 500</b><span>faulty flights came home</span></p><p data-i3="sat"><b>0.65 s</b><span>to spot a faked GPS</span></p></div>
+        <p class="fine"><i class="lp l1"></i>Our own tests, in simulation, October 2026.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= orders ================= -->
+<section class="orders" id="orders" aria-label="Orders people actually need to give"><h2 class="vh">Orders people actually need to give</h2><div class="mq" id="mq"></div><p id="mqt" aria-live="off"></p></section>
+
+<!-- ================= next ================= -->
+<section class="next" id="next">
+  <div class="wrap"><h2 class="two"><b>Next</b><span>out of the simulator</span></h2><ol id="steps"></ol></div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap"><h2 class="two mid"><b>Bring us</b><span>a drone and a job</span></h2><div class="go"><a class="btn dark" href="mailto:ceo@ragasgroups.com?subject=RAIC">ceo@ragasgroups.com</a><button class="btn line" id="copy" type="button">Copy the address</button></div>
+  <form id="contact-form" class="contact-form" action="/api/contact" method="post">
+    <label for="contact-name">Name <input id="contact-name" name="name" autocomplete="name" required maxlength="120"></label>
+    <label for="contact-email">Email <input id="contact-email" name="email" type="email" autocomplete="email" required maxlength="254"></label>
+    <label for="contact-subject">Subject <input id="contact-subject" name="subject" maxlength="160"></label>
+    <label for="contact-message">Message <textarea id="contact-message" name="message" rows="5" required maxlength="10000"></textarea></label>
+    <button class="btn" type="submit">Send message</button>
+    <p id="contact-status" class="contact-form-status" role="status" aria-live="polite"></p>
+  </form>
+  <ul><li><a href="https://aerospace.ragasgroups.com" target="_blank" rel="noopener" data-i3="drone">Ragas Aerospace</a></li><li><a href="https://founder.ragasgroups.com" target="_blank" rel="noopener" data-i3="user">Raghav S</a></li><li><a href="https://www.linkedin.com/company/ragas-aerospace/" target="_blank" rel="noopener" data-i3="linkedin">LinkedIn</a></li><li><a href="https://www.instagram.com/ragas_aerospace" target="_blank" rel="noopener" data-i3="insta">Instagram</a></li></ul></div>
+</section>
+</main>
+<footer><div class="wrap"><img src="media/wings.webp" alt="" width="116" height="48"><p>RAIC and TARA are built by Ragas Aerospace, Chennai.</p><p>The simulator runs in your browser. Its 14 rules and limits are the ones in our Safety Guard; a small word matcher stands in for TARA’s language model.</p><p>Sky from “The Milky Way panorama” by <a href="https://www.eso.org/public/images/eso0932a/" target="_blank" rel="noopener">ESO/S. Brunier</a>, CC BY 4.0, recoloured and set moving here. Some ground textures from the BabylonJS asset library, CC BY 4.0.</p><a href="#fly">Back to the pad</a></div></footer>
+<script src="/js/site.js"></script>
+<script src="/contact.js" defer></script>
+</body>
 </html>

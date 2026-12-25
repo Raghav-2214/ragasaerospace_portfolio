@@ -1,0 +1,20 @@
+.contact .contact-form {
+  max-width: 620px;
+  margin: 2.5rem auto;
+  display: grid;
+  gap: 1rem;
+  text-align: left;
+}
+.contact-form label { display: grid; gap: .35rem; font-weight: 650; }
+.contact-form input, .contact-form textarea {
+  width: 100%;
+  padding: .8rem 1rem;
+  border: 1px solid #f5d6d5;
+  border-radius: .35rem;
+  background: #fffaf5;
+  color: #241119;
+  font: inherit;
+}
+.contact-form textarea { resize: vertical; min-height: 8rem; }
+.contact-form .btn { justify-self: start; }
+.contact .contact-form-status { margin: 0; font-size: 1rem; }
