@@ -1,6 +1,12 @@
 # RAIC and TARA
 
-The website uses the uploaded `index.html` as its single page. The accompanying files are in `public/`, which Vite copies into the production build. The contact form sends inquiries through the serverless endpoint in `api/contact.js`.
+The website uses the uploaded `index.html` as its single page. The accompanying files are in `public/`, which Vite copies into the production build. The contact form submits in the background and displays its result on the page.
+
+## Formspree
+
+Create or claim a form in Formspree and configure its email notification recipient as `ceo@ragasgroups.com`. Copy the endpoint from its Integration page and replace the contact form's `action="/api/contact"` in `index.html` with the endpoint, such as `https://formspree.io/f/your-form-id`. The existing contact script submits to that endpoint and displays success or failure without opening a mail app.
+
+Until the Formspree endpoint is supplied, the form continues to use the existing `/api/contact` email backend described below.
 
 ## Run locally
 

@@ -8,14 +8,17 @@ contactForm?.addEventListener('submit', async (event) => {
   button.disabled = true;
   contactStatus.textContent = 'Sending your message…';
   try {
-    const data = Object.fromEntries(new FormData(contactForm));
-    const response = await fetch('/api/contact', {
+    const data = new FormData(contactForm);
+    const usesFormspree = new URL(contactForm.action).origin === 'https://formspree.io';
+    const response = await fetch(contactForm.action, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(data),
+      headers: usesFormspree
+        ? { Accept: 'application/json' }
+        : { Accept: 'application/json', 'Content-Type': 'application/json' },
+      body: usesFormspree ? data : JSON.stringify(Object.fromEntries(data)),
     });
-    const result = await response.json();
-    if (!response.ok || !result.ok) throw new Error('Delivery failed');
+    if (!response.ok) throw new Error('Delivery failed');
+    if (!usesFormspree && !(await response.json()).ok) throw new Error('Delivery failed');
     contactForm.reset();
     contactStatus.textContent = 'Your message was sent. Thank you for getting in touch.';
   } catch {

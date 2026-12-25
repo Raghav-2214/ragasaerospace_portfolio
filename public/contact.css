@@ -18,3 +18,4 @@
 .contact-form textarea { resize: vertical; min-height: 8rem; }
 .contact-form .btn { justify-self: start; }
 .contact .contact-form-status { margin: 0; font-size: 1rem; }
+.contact-address { display: inline-flex; align-items: center; font-weight: 700; }
