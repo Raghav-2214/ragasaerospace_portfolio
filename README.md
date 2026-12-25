@@ -1,6 +1,6 @@
 # RAIC and TARA
 
-A static, single-page website. `index.html` is the entry point and `public/` contains the site assets.
+The single-page site uses `index.html` and assets in `public/`. Its contact form submits to the Vercel function in `api/contact.js`, which sends the inquiry through Resend.
 
 ## Local development
 
@@ -9,14 +9,25 @@ npm ci
 npm run dev
 ```
 
-## Deploy
+Copy `.env.example` to `.env.local` and fill in the Resend settings to enable local email delivery.
+
+## Vercel deployment
+
+Use the Vite preset, `npm run build` as the build command, and `dist` as the output directory. Set these project environment variables for Production and redeploy.
+
+| Variable | Value |
+| --- | --- |
+| `RESEND_API_KEY` | Your Resend API key |
+| `CONTACT_TO_EMAIL` | `ceo@ragasgroups.com` |
+| `CONTACT_FROM_EMAIL` | A sender on your Resend-verified domain, for example `ceo@ragasgroups.com` |
+
+The visitor’s email is used as the reply-to address. The sender domain must be verified in Resend.
+
+## Checks
 
 ```sh
+npm test
 npm run build
 ```
 
-Deploy the generated `dist/` directory to a static host. For Vercel, select the Vite preset with `npm run build` as the build command and `dist` as the output directory.
-
-## Connect the contact form
-
-Create a Formspree form with email notifications to `ceo@ragasgroups.com`. Set the `action` attribute of `#contact-form` in `index.html` to its endpoint, such as `https://formspree.io/f/your-form-id`, and rebuild. The submit button remains disabled until a valid Formspree endpoint is configured. The form submits in the background and displays the result on the page.
+Tests simulate Resend responses and do not send real email.
