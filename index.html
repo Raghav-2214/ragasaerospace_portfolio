@@ -30,7 +30,7 @@
 <!-- ================= the simulator ================= -->
 <section class="fly" id="fly" aria-label="Flight simulator">
   <canvas id="sim" tabindex="0" aria-label="Live view of the drone. Drag to look around."></canvas>
-  <img class="poster" id="poster" src="media/poster.webp" alt="RT-10 hovering over a river valley at sunset" width="1920" height="1080">
+  <img class="poster" id="poster" src="media/poster.webp" alt="RT-10 hovering over a river valley at sunset" width="1920" height="1080" fetchpriority="high">
   <div class="shade" aria-hidden="true"></div>
 
   <div class="hero" id="hero">
@@ -155,7 +155,7 @@
 </section>
 </main>
 <footer><div class="wrap"><img src="media/wings.webp" alt="" width="116" height="48"><p>RAIC and TARA are built by Ragas Aerospace, Chennai.</p><p>The simulator runs in your browser. Its 14 rules and limits are the ones in our Safety Guard; a small word matcher stands in for TARA’s language model.</p><p>Sky from “The Milky Way panorama” by <a href="https://www.eso.org/public/images/eso0932a/" target="_blank" rel="noopener">ESO/S. Brunier</a>, CC BY 4.0, recoloured and set moving here. Some ground textures from the BabylonJS asset library, CC BY 4.0.</p><a href="#fly">Back to the pad</a></div></footer>
-<script src="/js/site.js"></script>
+<script src="/js/startup.js" defer></script>
 <script src="/contact.js" defer></script>
 </body>
 </html>
